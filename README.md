@@ -61,3 +61,7 @@
 - `SPI 檢查 ... FAIL`：該模組的基本 SPI 暫存器讀寫未通過。檢查 CE、CSN、SCK、MOSI、MISO 接線、供電與共地；程式會約每秒重試。
 - `SPI ... OK` 但任一方向顯示 `FAIL`：SPI 可讀寫，但無線封包未收到或內容不符。檢查兩片模組的 3.3V 供電穩定度、天線及接線；程式會約每秒重試整組測試。
 - `A->B: OK`、`B->A: OK`：該輪兩個方向的封包內容都比對正確。必須連續完成的 3 輪均雙向成功才會進入通過狀態。
+
+## 雙軟體 SPI 配對測試
+
+如需以兩片皆使用軟體 SPI 的方式輪測多個 nRF24L01+ 模組，請參考 [dual-soft-spi-test/README.md](dual-soft-spi-test/README.md)，其中包含接線、Arduino CLI 指令、8 片輪測流程與實測結果。

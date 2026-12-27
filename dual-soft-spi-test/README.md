@@ -30,6 +30,20 @@
 
 > 建議在每片模組靠近 VCC/GND 處加接 10–47 µF 電容。若使用外部 3.3V 電源，其 GND 必須與 UNO GND 共地。更換或插拔接線前請先斷電。
 
+## 正確使用 Guide
+
+此 sketch 會在 `initRadio()` 完成 nRF24 的暫存器初始化，**不需要使用者手動設定暫存器**。請依以下順序操作：
+
+1. **斷電接線**：依上方接線表連接兩片模組，確認 3.3V、GND 共地與電容；不要帶電插拔。
+2. **燒錄並重置 UNO**：使用下方指令燒錄，上傳會重置 UNO。開啟 **115200 baud** 監控，等待 `DUAL SOFT SPI PAIR TEST` 訊息。
+3. **讓 sketch 完成初始化**：`checkSpi()` 會先將 CE 拉 LOW 再讀寫暫存器，避免前一輪 RX 殘留 CE HIGH；`initRadio()` 會為兩片模組設定相同的頻道、速率、位址、payload 與 CRC。
+4. **判讀結果**：先確認兩個 `SPI ... OK`，再等待 3 輪 A→B／B→A 測試。只有出現 `PAIR PASS` 才代表該次配對通過。
+5. **更換模組**：先關閉序列埠監控並斷電，只更換 A Slot，B Slot 參考模組保持不動；重新連接 UNO 即可，不需每次重新燒錄。只有修改 sketch 或腳位設定時才需要重新上傳。
+
+流程：`斷電接線 → 燒錄/重置 → 115200 監控 → SPI OK → 3 輪雙向 → PAIR PASS → 關閉監控並斷電 → 更換 A Slot`
+
+> CE 與 RX/TX 切換由 sketch 負責：`startListening()` 會將 CE 設為 HIGH 進入 RX；`sendPacket()` 會先將 CE 設為 LOW、設定 TX 並寫入 payload，再產生發送 pulse。使用時不要在測試進行中手動改變 CE/CSN，也不要同時燒錄其他 nRF24 sketch。
+
 ## 編譯、上傳與監控
 
 在 repo 根目錄執行（連接埠可依實際情況替換）：
