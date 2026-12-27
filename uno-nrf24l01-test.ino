@@ -132,6 +132,8 @@ public:
 
   // 檢查 SPI 與晶片基本讀寫是否存活
   bool checkSpi() {
+    // 前一輪 RX 模式可能留下 CE HIGH，先拉低再存取設定暫存器。
+    digitalWrite(cePin, LOW);
     writeReg(REG_RF_CH, RF_CHANNEL);
     uint8_t ch = readReg(REG_RF_CH);
     writeReg(REG_SETUP_AW, 0x03);
