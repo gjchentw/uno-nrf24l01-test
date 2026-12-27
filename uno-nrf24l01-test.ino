@@ -201,6 +201,8 @@ public:
   }
 
   void readPacket(uint8_t* buf, uint8_t len) {
+    // RX 模式可能留下 CE HIGH，讀取 payload 前先拉 LOW。
+    digitalWrite(cePin, LOW);
     csnLow();
     spiTransfer(CMD_R_RX_PAYLOAD);
     for (uint8_t i = 0; i < len; i++) buf[i] = spiTransfer(0xFF);

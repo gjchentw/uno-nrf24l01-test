@@ -65,3 +65,13 @@
 ## 雙軟體 SPI 配對測試
 
 如需以兩片皆使用軟體 SPI 的方式輪測多個 nRF24L01+ 模組，請參考 [dual-soft-spi-test/README.md](dual-soft-spi-test/README.md)，其中包含接線、Arduino CLI 指令、8 片輪測流程與實測結果。
+
+## HW/SW 角色交換配對測試
+
+如需驗證每片模組在 hardware SPI 與 software SPI 兩個角色下的表現，請參考 [hw-sw-pair-test/README.md](hw-sw-pair-test/README.md)。每次配對需完成兩個方向，並實體交換模組本體後重測。
+
+## 實測結果與開發 Guide
+
+- [#1–#8 HW/SW 角色交換驗證結果](docs/nrf24-role-swap-results.md)
+- [nRF24L01+ Hardware SPI 開發 Guide](docs/nrf24-hw-spi-agent-guide.md)
+- [nRF24L01+ Soft SPI 開發 Guide](docs/nrf24-soft-spi-agent-guide.md)
